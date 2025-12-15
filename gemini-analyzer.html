@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Volatility Analyzer | Case Study</title>
+    
+    <!-- Tailwind CSS (Allowed on GitHub Pages!) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-900 text-white antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="w-full py-6 border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
+                Bharath Kalyan.
+            </a>
+            <a href="index.html#projects" class="group flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-blue-400 transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+                Back to Projects
+            </a>
+        </div>
+    </nav>
+
+    <!-- Case Study Hero -->
+    <main class="container mx-auto px-6 py-20 max-w-4xl">
+        <div class="mb-6">
+            <span class="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold tracking-wider uppercase">
+                Forensics Automation
+            </span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+            Gemini-Powered <span class="text-blue-500">Volatility Analyzer</span>
+        </h1>
+        <p class="text-xl text-gray-300 leading-relaxed mb-10">
+            An AI-assisted triage tool combining standard memory forensics with LLM-based anomaly interpretation to drastically reduce Incident Response times.
+        </p>
+
+        <!-- Tech Stack -->
+        <div class="flex flex-wrap gap-3 mb-12">
+            <div class="px-4 py-2 bg-slate-800 rounded-lg border border-slate-700 text-sm text-gray-300 flex items-center gap-2">
+                <i data-lucide="code-2" class="w-4 h-4 text-blue-400"></i> Python
+            </div>
+            <div class="px-4 py-2 bg-slate-800 rounded-lg border border-slate-700 text-sm text-gray-300 flex items-center gap-2">
+                <i data-lucide="terminal" class="w-4 h-4 text-purple-400"></i> Volatility 3
+            </div>
+            <div class="px-4 py-2 bg-slate-800 rounded-lg border border-slate-700 text-sm text-gray-300 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-yellow-400"></i> Google Gemini API
+            </div>
+        </div>
+
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent mb-16"></div>
+
+        <!-- Content -->
+        <article class="prose prose-invert prose-lg max-w-none">
+            
+            <h2 class="flex items-center gap-3 text-2xl font-bold text-white mb-6">
+                <i data-lucide="target" class="text-red-400"></i> The Challenge
+            </h2>
+            <p class="text-gray-400 mb-12">
+                Memory forensics is a critical part of incident response, but analyzing memory dumps (RAM) using tools like Volatility requires significant manual effort. Analysts often have to sift through thousands of lines of output to find hidden malware, injected code, or suspicious parent-child process relationships. In high-pressure SOC environments, this manual analysis creates a bottleneck.
+            </p>
+
+            <h2 class="flex items-center gap-3 text-2xl font-bold text-white mb-6">
+                <i data-lucide="cpu" class="text-blue-400"></i> The Solution
+            </h2>
+            <p class="text-gray-400 mb-6">
+                I developed a Python-based automation wrapper that integrates the <strong>Volatility 3</strong> framework with Google's <strong>Gemini Pro</strong> Large Language Model (LLM). The tool functions in three stages:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                    <div class="text-blue-400 font-bold mb-2">01. Extraction</div>
+                    <p class="text-sm text-gray-400">Automatically runs key plugins (pslist, netscan, malfind) to extract raw artifacts from the memory dump.</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                    <div class="text-purple-400 font-bold mb-2">02. Analysis</div>
+                    <p class="text-sm text-gray-400">Feeds raw output into Gemini with a specific context prompt to identify "anomalies" rather than just listing data.</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                    <div class="text-emerald-400 font-bold mb-2">03. Scoring</div>
+                    <p class="text-sm text-gray-400">Assigns a risk score to processes based on heuristics (e.g., svchost.exe running from a temp folder).</p>
+                </div>
+            </div>
+
+            <!-- Code Block -->
+            <div class="relative bg-slate-950 rounded-xl border border-slate-800 p-6 mb-12 font-mono text-sm overflow-x-auto shadow-2xl">
+                <div class="absolute top-0 left-0 w-full h-8 bg-slate-900 rounded-t-xl border-b border-slate-800 flex items-center px-4 gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="mt-4 text-blue-300">def</div> <div class="inline text-yellow-200">analyze_process_list</div>(<span class="text-orange-300">dump_path</span>):<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-gray-500"># Run standard volatility plugin</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;raw_data = volatility.run_plugin(<span class="text-green-300">'windows.pslist'</span>, dump_path)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-gray-500"># Pass to LLM for anomaly detection</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;anomalies = gemini_client.analyze(<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raw_data,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;context=<span class="text-green-300">"Find hidden processes & injected code"</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;)<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-purple-300">return</span> report_generator(anomalies)
+            </div>
+
+            <h2 class="flex items-center gap-3 text-2xl font-bold text-white mb-6">
+                <i data-lucide="bar-chart-3" class="text-emerald-400"></i> The Impact
+            </h2>
+            <p class="text-gray-400 mb-12">
+                This tool reduced the initial triage time for a 16GB memory dump from roughly <strong>45 minutes</strong> of manual review to under <strong>5 minutes</strong> of automated analysis. It successfully identified simulated Cobalt Strike beacons during testing that were attempting to hide using process hollow techniques.
+            </p>
+
+        </article>
+
+        <!-- Call to Action -->
+        <div class="bg-gradient-to-r from-blue-900/20 to-purple-900/20 rounded-2xl p-8 md:p-12 text-center border border-slate-700/50">
+            <h3 class="text-2xl font-bold text-white mb-4">Want to see the code?</h3>
+            <p class="text-gray-400 mb-8 max-w-xl mx-auto">Check out the full repository on GitHub to see how the prompt engineering and Volatility integration works.</p>
+            <a href="https://github.com/bliser" target="_blank" class="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all hover:scale-105 shadow-lg shadow-blue-500/25">
+                <i data-lucide="github" class="w-5 h-5"></i>
+                View on GitHub
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-slate-900 border-t border-slate-800 text-center">
+        <p class="text-gray-400 text-sm">
+            © <script>document.write(new Date().getFullYear())</script> Bharath Kalyan. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
